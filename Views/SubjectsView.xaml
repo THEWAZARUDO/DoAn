@@ -19,6 +19,7 @@
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="txtSearch" Margin="0" ToolTip="Tìm theo tên hoặc mã môn"/>
                 <Button Grid.Column="1" Content="🔍 Tìm" Margin="8,0,0,0"
+                        Click="BtnSearch_Click"
                         Style="{StaticResource PrimaryButton}"/>
             </Grid>
 
@@ -26,20 +27,21 @@
                 <DataGrid x:Name="dgSubjects" AutoGenerateColumns="False" IsReadOnly="True"
                           HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                           BorderThickness="0" RowHeight="40" Background="White"
-                          SelectionMode="Single" CanUserAddRows="False">
+                          SelectionMode="Single" CanUserAddRows="False"
+                          SelectionChanged="DgSubjects_SelectionChanged">
                     <DataGrid.Columns>
                         <DataGridTemplateColumn Header="" Width="40">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Ellipse Width="16" Height="16" Fill="{Binding Color}"
+                                    <Ellipse Width="16" Height="16" Fill="{Binding ColorBrush}"
                                              HorizontalAlignment="Center"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Mã môn" Binding="{Binding Code}" Width="100"/>
-                        <DataGridTextColumn Header="Tên môn" Binding="{Binding Name}" Width="*"/>
-                        <DataGridTextColumn Header="Tín chỉ" Binding="{Binding Credits}" Width="70"/>
-                        <DataGridTextColumn Header="Giảng viên" Binding="{Binding Lecturer}" Width="160"/>
+                        <DataGridTextColumn Header="Mã môn" Binding="{Binding MaMon}" Width="100"/>
+                        <DataGridTextColumn Header="Tên môn" Binding="{Binding TenMon}" Width="*"/>
+                        <DataGridTextColumn Header="Tín chỉ" Binding="{Binding SoTinChi}" Width="70"/>
+                        <DataGridTextColumn Header="Giảng viên" Binding="{Binding GiangVien}" Width="160"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Border>
@@ -75,9 +77,9 @@
                 </ComboBox>
 
                 <UniformGrid Columns="3" Margin="0,6,0,0">
-                    <Button Content="Thêm" Style="{StaticResource PrimaryButton}" Margin="0,0,4,0"/>
-                    <Button Content="Sửa" Style="{StaticResource PrimaryButton}" Margin="2,0"/>
-                    <Button Content="Xóa" Style="{StaticResource DangerButton}" Margin="4,0,0,0"/>
+                    <Button Content="Thêm" Style="{StaticResource PrimaryButton}" Margin="0,0,4,0" Click="BtnAdd_Click"/>
+                    <Button Content="Sửa" Style="{StaticResource PrimaryButton}" Margin="2,0" Click="BtnUpdate_Click"/>
+                    <Button Content="Xóa" Style="{StaticResource DangerButton}" Margin="4,0,0,0" Click="BtnDelete_Click"/>
                 </UniformGrid>
             </StackPanel>
         </Border>
